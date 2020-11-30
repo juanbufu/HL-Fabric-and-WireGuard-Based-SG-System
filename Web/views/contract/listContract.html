@@ -11,13 +11,14 @@
                 </style>
                 <table class="table table-bordered" id="contractSort">
                     <thead><tr>
-                        <th data-type="string">ID</th>
                         <th data-type="string">Contract Name</th>
                         <th data-type="num">Version</th>
                         <th data-type="string">Company</th>
+                        <th data-type="string">User</th>
                         <th data-type="string">Energy Type</th>
                         <th data-type="num">Energy Price</th>
                         <th data-type="num">Lasting</th>
+                        <th data-type="date">SignAt</th>
                         <th>Operations</th>
                     </tr>
                     </thead>
@@ -25,16 +26,17 @@
                     <tbody>
                     {{range $i, $v := .list}}
                         <tr>
-                            <td>{{$v.ContractId}}</td>
                             <td>{{$v.ContratName}}</td>
                             <td>{{$v.ContractVersion}}</td>
                             <td>{{$v.ContractCompanyName}}</td>
+                            <td>{{$v.ContractUserAccount}}</td>
                             <td>{{$v.EnergyType}}</td>
                             <td>{{$v.EnergyPrice}}</td>
                             <td>{{$v.ContractLastTime}}</td>
                             <td>
                                 <a href="#"><span class="badge badge-info" data-toggle="modal"
-                                                  data-target="#modal_query_contract" data-clientid={{$v.ContractId}}>
+                                                  data-target="#modal_query_contract" data-clientid={{$v.ContractId}}
+                                                  data-user={{$v.ContractUserAccount}} data-version={{$v.ContractVersion}}>
                                     Details
                                 </span></a>
                             </td>
@@ -134,6 +136,11 @@
                     </div>
 
                     <div class="form-group">
+                        <label class="control-label">User</label>
+                        <input type="text" class="form-control" id="_contract_user" disabled="disabled">
+                    </div>
+
+                    <div class="form-group">
                         <label  class="control-label">Details</label>
                         <input type="text" class="form-control" id="_contract_details"  disabled="disabled">
                     </div>
@@ -151,6 +158,11 @@
                     <div class="form-group">
                         <label  class="control-label">Lasting</label>
                         <input type="text" class="form-control" id="_contract_last"  disabled="disabled">
+                    </div>
+
+                    <div class="form-group">
+                        <label  class="control-label">SignAt</label>
+                        <input type="text" class="form-control" id="_contract_sign_time"  disabled="disabled">
                     </div>
 
                 </div>
@@ -171,12 +183,14 @@
             let modal = $(this);
             const button = $(event.relatedTarget);
             const client_id = button.data('clientid');
-
+            const user = button.data('user');
+            const version = button.data('version');
+            const contractKey = client_id+"-"+user+"-"+version;
             // update client modal data
             $.ajax({
                 cache: false,
                 method: 'GET',
-                url: '/contract/query/info/' + client_id,
+                url: '/contract/query/info/' + contractKey,
                 dataType: 'json',
                 contentType: "application/json",
                 success: function (resp) {
@@ -186,9 +200,11 @@
                     modal.find("#_contract_name").val(resp.contract_name);
                     modal.find("#_contract_version").val(resp.contract_version);
                     modal.find("#_contract_company").val(resp.contract_company_name);
+                    modal.find("#_contract_user").val(resp.contract_user_account);
                     modal.find("#_energy_type").val(resp.energy_type);
                     modal.find("#_energy_price").val(resp.energy_price);
                     modal.find("#_contract_last").val(resp.contract_last_time);
+                    modal.find("#_contract_sign_time").val(resp.contract_sign_time);
 
                 },
                 error: function (jqXHR, exception) {
