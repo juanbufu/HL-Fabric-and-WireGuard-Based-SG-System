@@ -1,5 +1,7 @@
 # WF_SG: Fabric and WireGuard Based Decentralized Smart Grid System
 
+**English (primary)** | [简体中文](README.zh-CN.md)
+
 ## Overview
 This repository implements a decentralized smart grid system integrating HyperLedger Fabric for blockchain consensus and WireGuard for secure E2EE communication. It addresses data security, user privacy, and trustworthy peer transmission in smart grids, supporting modern energy management and renewable sources. The project includes a web application for simulation, visualization, and experiments.
 
@@ -18,7 +20,7 @@ Experiment results shows that the bringing of Fabric has certain practical signi
 - Experiments on transactions and communication performance.
 
 ## Installation
-1. Clone the repo: `git clone https://github.com/XingjianTian/WF_SG.git`
+1. Clone the repo: `git clone https://github.com/XingjianTian/HL-Fabric-and-WireGuard-Based-SG-System.git`
 2. Install dependencies: Go for backend, Node.js for web if applicable.
 3. Set up HyperLedger Fabric: Follow official docs for network configuration.
 4. Configure WireGuard: Generate keys and update conf.yaml.
@@ -29,10 +31,9 @@ Experiment results shows that the bringing of Fabric has certain practical signi
 - Test transactions and WireGuard communication as per paper experiments.
 
 ## License
-MIT License (assumed; add LICENSE file if needed).
+
+No project-level license file is present in the repository root. The previous README's assumed MIT license was unconfirmed.
 
 ## Contact
-For issues, contact via GitHub or email from the paper.
-MIT (assumed; confirm or add LICENSE file).
-Contact
-For questions, contact the author via GitHub issues.
+
+For questions, contact the author through GitHub issues.
