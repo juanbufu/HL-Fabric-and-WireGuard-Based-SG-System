@@ -2,7 +2,7 @@
   "name": "WF_SG",
   "version": "1.0.0",
   "main": "index.js",
-  "repository": "https://github.com/XingjianTian/WF_SG.git",
+  "repository": "https://github.com/juanbufu/HL-Fabric-and-WireGuard-Based-SG-System.git",
   "author": "TXJ <793984912@qq.com>",
   "license": "MIT",
   "dependencies": {

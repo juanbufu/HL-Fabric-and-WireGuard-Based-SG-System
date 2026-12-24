@@ -20,7 +20,7 @@ Experiment results shows that the bringing of Fabric has certain practical signi
 - Experiments on transactions and communication performance.
 
 ## Installation
-1. Clone the repo: `git clone https://github.com/XingjianTian/HL-Fabric-and-WireGuard-Based-SG-System.git`
+1. Clone the repo: `git clone https://github.com/juanbufu/HL-Fabric-and-WireGuard-Based-SG-System.git`
 2. Install dependencies: Go for backend, Node.js for web if applicable.
 3. Set up HyperLedger Fabric: Follow official docs for network configuration.
 4. Configure WireGuard: Generate keys and update conf.yaml.

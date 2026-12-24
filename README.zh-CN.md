@@ -22,7 +22,7 @@
 
 ## 安装
 
-1. 克隆仓库：`git clone https://github.com/XingjianTian/HL-Fabric-and-WireGuard-Based-SG-System.git`
+1. 克隆仓库：`git clone https://github.com/juanbufu/HL-Fabric-and-WireGuard-Based-SG-System.git`
 2. 安装后端所需的 Go，以及 Web 部分需要的 Node.js 依赖。
 3. 按 Hyperledger Fabric 官方文档配置区块链网络。
 4. 生成 WireGuard 密钥并更新 `conf.yaml`。
